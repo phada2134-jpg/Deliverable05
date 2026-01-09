@@ -1,0 +1,122 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: white;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #000;
+}
+
+.container {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+/* Header: Back arrow + Title */
+.header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.back {
+    font-size: 24px;
+    position: absolute;
+    left: 40% ;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+h1 {
+    font-size: 28px;
+    color: #006400;
+    font-weight: bold;
+    margin: 0 auto;
+}
+
+/* Info lines */
+.info {
+    font-size: 17px;
+    margin: 12px 0;
+    text-align: center;
+}
+
+.bold {
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* QR Code Box */
+.qr-box {
+    position: relative;
+    display: inline-block;
+    margin: 30px 0;
+    background: #f0f0f0;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.qr-box img {
+    width: 180px;
+    height: 180px;
+}
+
+.price-overlay {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* Amount Field */
+.amount-field {
+    background: white;
+    color: #006400;
+    border: 2px solid #006400;
+    padding: 16px 60px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    display: inline-block;
+    margin: 20px 0 30px;
+}
+
+/* Confirm Payment Button */
+.confirm-btn {
+    background: #006400;
+    color: white;
+    border: none;
+    padding: 16px 60px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 8px 15px rgba(0,100,0,0.2);
+    cursor: pointer;
+}
+
+/* Bottom line */
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 40px 0 20px;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    font-size: 16px;
+    color: #333;
+}
+
+.sep {
+    color: #999;
+    margin: 0 15px;
+}

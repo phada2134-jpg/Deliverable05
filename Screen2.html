@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Café Menu</title>
+  <link rel="stylesheet" href="style2.css" />
+  <link rel="stylesheet" href="base.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Menu</h1>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-category="all">All</button>
+      <button class="tab-btn" data-category="tea">Tea</button>
+      <button class="tab-btn" data-category="coffee">Coffee</button>
+      <button class="tab-btn" data-category="snacks">Snacks</button>
+    </div>
+
+    <div class="menu-items" id="menu-items">
+      <!-- Items injected by JS -->
+    </div>
+
+    <!-- View Order Button with Cart Count -->
+    <button class="view-order" onclick="goToScreen(3)">
+      View Order <span class="cart-icon"></span> (<span id="cart-count">0</span>)
+    </button>
+  </div>
+
+  <!-- Shared Functions -->
+  <script>
+    function goToScreen(screenNumber) {
+      switch (screenNumber) {
+        case 1: window.location.href = "Screen1.html"; break;
+        case 2: window.location.href = "Screen2.html"; break;
+        case 3: window.location.href = "Screen3.html"; break;
+        case 4: window.location.href = "Screen4.html"; break;
+        case 5: window.location.href = "Screen5.html"; break;
+        case 6: window.location.href = "Screen6.html"; break;
+        default: console.error("Invalid screen number");
+      }
+    }
+
+    function setResponsiveLevel() {
+      const width = window.innerWidth;
+      const body = document.body;
+      body.className = "";
+      if (width <= 480) body.classList.add("r1");
+      else if (width <= 767) body.classList.add("r2");
+      else if (width <= 1023) body.classList.add("r3");
+      else if (width <= 1279) body.classList.add("r4");
+      else if (width <= 1439) body.classList.add("r5");
+      else body.classList.add("r6");
+    }
+
+    window.addEventListener("load", setResponsiveLevel);
+    window.addEventListener("resize", setResponsiveLevel);
+  </script>
+
+  <!-- Cart System + Menu Rendering -->
+  <script>
+    // Menu Data
+    const menuData = [
+      { id: 1, name: "Cappuccino", price: 3.00, category: "coffee", img: "./images/Capuccino.jpg.jpg" },
+      { id: 2, name: "Latte", price: 2.50, category: "coffee", img: "./images/latte.jpg.jpg" },
+      { id: 3, name: "Blueberry Scone", price: 2.00, category: "snacks", img: "./images/Blueberry Scone.jpg.jpg" },
+      { id: 4, name: "Croissant", price: 1.00, category: "snacks", img: "./images/Croissant.jpg.jpg" },
+      { id: 5, name: "Sandwich", price: 1.00, category: "snacks", img: "./images/sandwich.jpg.jpg" },
+      // Add more items easily here
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("cafeCart")) || [];
+
+    const menuContainer = document.getElementById('menu-items');
+    const cartCountEl = document.getElementById('cart-count');
+
+    // Save cart to localStorage
+    function saveCart() {
+      localStorage.setItem("cafeCart", JSON.stringify(cart));
+      updateCartCount();
+    }
+
+    // Update cart count in button
+    function updateCartCount() {
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCountEl.textContent = totalItems;
+    }
+
+    // Add or update item in cart
+    function addToCart(itemId) {
+      const item = menuData.find(i => i.id === itemId);
+      const existing = cart.find(c => c.id === itemId);
+
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+      saveCart();
+    }
+
+    // Change quantity
+    function changeQuantity(itemId, delta) {
+      const item = cart.find(c => c.id === itemId);
+      if (item) {
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+          cart = cart.filter(c => c.id !== itemId);
+        }
+        saveCart();
+      }
+    }
+
+    // Render Menu Items
+    function renderItems(category = 'all') {
+      menuContainer.innerHTML = '';
+      const filtered = category === 'all' 
+        ? menuData 
+        : menuData.filter(item => item.category === category);
+
+      filtered.forEach(item => {
+        const cartItem = cart.find(c => c.id === item.id);
+        const quantity = cartItem ? cartItem.quantity : 0;
+
+        const itemEl = document.createElement('div');
+        itemEl.classList.add('item');
+        itemEl.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <div class="details">
+            <div class="name">${item.name}</div>
+            <div class="price">$${item.price.toFixed(2)}</div>
+            <div class="quantity-controls ${quantity > 0 ? 'visible' : ''}">
+              <button onclick="changeQuantity(${item.id}, -1)">–</button>
+              <span class="qty">${quantity}</span>
+              <button onclick="changeQuantity(${item.id}, 1)">+</button>
+            </div>
+            <button class="add-btn ${quantity > 0 ? 'added' : ''}" onclick="addToCart(${item.id})">
+              ${quantity > 0 ? 'Added' : 'Add to Order'}
+            </button>
+          </div>
+        `;
+        menuContainer.appendChild(itemEl);
+      });
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderItems(btn.getAttribute('data-category'));
+      });
+    });
+
+    // Initial load
+    document.addEventListener("DOMContentLoaded", () => {
+      renderItems('all'); // or 'coffee' if you want default
+      updateCartCount();
+    });
+  </script>
+</body>
+</html>

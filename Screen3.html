@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Order</title>
+  <link rel="stylesheet" href="style3.css" />
+  <link rel="stylesheet" href="base.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Your Order</h1>
+
+    <!-- Order Items Section (you can dynamically add more later) -->
+    <div class="order-list" id="order-list">
+      <!-- Example item - in a real app, this would be populated from cart -->
+      <div class="order-item">
+        <img src="./images/Capuccino.jpg.jpg" alt="Cappuccino">
+        <div class="item-info">
+          <div class="name">Cappuccino ×1</div>
+          <div class="price">$3.00</div>
+        </div>
+      </div>
+
+      <!-- You can add more .order-item divs here manually or via JS later -->
+    </div>
+
+    <!-- Total (optional - you can calculate dynamically) -->
+    <div class="total">
+      <strong>Total: <span id="total-amount">$3.00</span></strong>
+    </div>
+
+    <h2>Your Information</h2>
+
+    <!-- Customer Input Fields -->
+    <form id="customer-form">
+      <input type="text" id="name" placeholder="Name" required />
+      <input type="tel" id="phone" placeholder="Phone" required />
+      <input type="text" id="pickup-time" placeholder="Pick Up Time (e.g. 10:30 AM)" required />
+
+      <!-- Action Buttons -->
+      <button type="button" class="edit" onclick="goToScreen(2)">
+        Edit Order
+      </button>
+      <button type="submit" class="confirm">
+        Confirm Order
+      </button>
+    </form>
+  </div>
+
+  <!-- Your shared JavaScript functions -->
+  <script>
+    function goToScreen(screenNumber) {
+      switch (screenNumber) {
+        case 1: window.location.href = "Screen1.html"; break;
+        case 2: window.location.href = "Screen2.html"; break;
+        case 3: window.location.href = "Screen3.html"; break;
+        case 4: window.location.href = "Screen4.html"; break;
+        case 5: window.location.href = "Screen5.html"; break;
+        case 6: window.location.href = "Screen6.html"; break;
+        default: console.error("Invalid screen number");
+      }
+    }
+
+    function setResponsiveLevel() {
+      const width = window.innerWidth;
+      const body = document.body;
+      body.className = "";
+
+      if (width <= 480) body.classList.add("r1");
+      else if (width <= 767) body.classList.add("r2");
+      else if (width <= 1023) body.classList.add("r3");
+      else if (width <= 1279) body.classList.add("r4");
+      else if (width <= 1439) body.classList.add("r5");
+      else body.classList.add("r6");
+    }
+
+    window.addEventListener("load", setResponsiveLevel);
+    window.addEventListener("resize", setResponsiveLevel);
+  </script>
+
+  <!-- Form submission logic -->
+  <script>
+    document.getElementById("customer-form").addEventListener("submit", function(e) {
+      e.preventDefault(); // Prevent page reload
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const pickup = document.getElementById("pickup-time").value.trim();
+
+      if (name && phone && pickup) {
+        // In a real app: save order to localStorage or send to server
+        alert(`Order confirmed!\nName: ${name}\nPhone: ${phone}\nPickup: ${pickup}\nWe'll prepare your order! ☕`);
+        
+        // Navigate to confirmation screen (e.g., Screen4 = Thank You)
+        goToScreen(4);
+      } else {
+        alert("Please fill in all fields.");
+      }
+    });
+  </script>
+</body>
+</html>

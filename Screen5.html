@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="style5.css" />
+  <link rel="stylesheet" href="base.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header with Back Button -->
+    <header class="header">
+      <span class="back" onclick="goToScreen(3)">&larr;</span>
+      <h1>Contact Us</h1>
+    </header>
+
+    <!-- Address Input -->
+    <div class="input-wrapper">
+      <label for="address">Address</label>
+      <input type="text" id="address" placeholder="Enter your address" />
+    </div>
+
+    <!-- Or Select on Map -->
+    <p class="map-text">Or Select On Map</p>
+
+    <!-- Map Placeholder -->
+    <div class="map-wrapper">
+      <img src="images/map.jpg" alt="Select location on map" class="map-image" />
+      <!-- In the future, you can embed Google Maps here -->
+    </div>
+
+    <!-- Social Icons (clickable) -->
+    <div class="social-icons">
+      <a href="https://facebook.com/yourcafe" target="_blank" class="icon">Facebook</a>
+      <a href="https://instagram.com/yourcafe" target="_blank" class="icon">Instagram</a>
+      <a href="https://twitter.com/yourcafe" target="_blank" class="icon">Twitter</a>
+    </div>
+
+  </div>
+
+  <!-- Shared JavaScript Functions -->
+  <script>
+    function goToScreen(screenNumber) {
+      switch (screenNumber) {
+        case 1: window.location.href = "Screen1.html"; break;
+        case 2: window.location.href = "Screen2.html"; break;
+        case 3: window.location.href = "Screen3.html"; break;
+        case 4: window.location.href = "Screen4.html"; break;
+        case 5: window.location.href = "Screen5.html"; break;
+        case 6: window.location.href = "Screen6.html"; break;
+        default: console.error("Invalid screen number");
+      }
+    }
+
+    function setResponsiveLevel() {
+      const width = window.innerWidth;
+      const body = document.body;
+      body.className = "";
+
+      if (width <= 480) body.classList.add("r1");
+      else if (width <= 767) body.classList.add("r2");
+      else if (width <= 1023) body.classList.add("r3");
+      else if (width <= 1279) body.classList.add("r4");
+      else if (width <= 1439) body.classList.add("r5");
+      else body.classList.add("r6");
+    }
+
+    window.addEventListener("load", setResponsiveLevel);
+    window.addEventListener("resize", setResponsiveLevel);
+  </script>
+
+  <!-- Optional: Save address when navigating away (future use) -->
+  <script>
+    // Example: Save address to localStorage if user types it
+    const addressInput = document.getElementById("address");
+    
+    // Load saved address on page load
+    window.addEventListener("load", () => {
+      const savedAddress = localStorage.getItem("deliveryAddress");
+      if (savedAddress) {
+        addressInput.value = savedAddress;
+      }
+    });
+
+    // Save address whenever user types
+    addressInput.addEventListener("input", () => {
+      localStorage.setItem("deliveryAddress", addressInput.value.trim());
+    });
+  </script>
+</body>
+</html>

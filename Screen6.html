@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed</title>
+    <link rel="stylesheet" href="style6.css">
+    <link rel="stylesheet" href="base.css" />
+</head>
+<body>
+    <div class="container">
+        <img src="./images/logo.png" alt="Coffee Cup Logo" class="logo">
+        <h1>Order Confirmed</h1>
+        
+        <p class="message">Thank you for your order, <span id="customer-name">Customer</span>!</p>
+        <p class="message">Your order is being prepared and will be ready soon.</p>
+
+        <!-- Dynamic Order Summary -->
+        <div class="summary">
+            <p><strong>Items:</strong> <span id="order-items">Loading...</span></p>
+            <p><strong>Total:</strong> $<span id="total-amount">0.00</span></p>
+            <p><strong>Ready By:</strong> <span id="pickup-time">ASAP</span></p>
+        </div>
+
+        <img src="./images/thankyou.jpg" alt="Thank You" class="thank-you">
+
+        <button class="home-btn" onclick="goToScreen(1)">Back To Home</button>
+        <button class="new-order-btn" onclick="startNewOrder()">Place Another Order</button>
+    </div>
+
+    <!-- Shared Functions -->
+    <script>
+        function goToScreen(screenNumber) {
+            switch (screenNumber) {
+                case 1: window.location.href = "Screen1.html"; break;
+                case 2: window.location.href = "Screen2.html"; break;
+                case 3: window.location.href = "Screen3.html"; break;
+                case 4: window.location.href = "Screen4.html"; break;
+                case 5: window.location.href = "Screen5.html"; break;
+                case 6: window.location.href = "Screen6.html"; break;
+                default: console.error("Invalid screen number");
+            }
+        }
+
+        function setResponsiveLevel() {
+            const width = window.innerWidth;
+            const body = document.body;
+            body.className = "";
+            if (width <= 480) body.classList.add("r1");
+            else if (width <= 767) body.classList.add("r2");
+            else if (width <= 1023) body.classList.add("r3");
+            else if (width <= 1279) body.classList.add("r4");
+            else if (width <= 1439) body.classList.add("r5");
+            else body.classList.add("r6");
+        }
+
+        window.addEventListener("load", setResponsiveLevel);
+        window.addEventListener("resize", setResponsiveLevel);
+    </script>
+
+    <!-- Load Real Order Data -->
+    <script>
+        function startNewOrder() {
+            localStorage.removeItem("cafeCart");
+            localStorage.removeItem("customerName");
+            localStorage.removeItem("pickupTime");
+            localStorage.removeItem("orderTotal");
+            localStorage.removeItem("orderItemsSummary");
+            goToScreen(2);
+        }
+
+        window.addEventListener("load", () => {
+            const customerName = localStorage.getItem("customerName") || "Customer";
+            const total = localStorage.getItem("orderTotal") || "0.00";
+            const pickupTime = localStorage.getItem("pickupTime") || "ASAP";
+            const itemsSummary = localStorage.getItem("orderItemsSummary") || "No items";
+
+            document.getElementById("customer-name").textContent = customerName;
+            document.getElementById("total-amount").textContent = total;
+            document.getElementById("pickup-time").textContent = pickupTime;
+            document.getElementById("order-items").textContent = itemsSummary;
+        });
+    </script>
+</body>
+</html>

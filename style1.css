@@ -1,0 +1,119 @@
+/* ---------- Base styles ---------- */
+body {
+  font-family: sans-serif;
+  background: white;
+  color: black;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Logo */
+.logo {
+  width: 30px;
+  margin: 0 auto 10px;
+  display: block;
+}
+
+/* Text */
+h1 {
+  font-size: 1.3rem;
+  margin: 0;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: 1.1rem;
+  color: #006400;
+  margin: 8px 0;
+}
+
+/* Image */
+.product-image {
+  width: 60%;
+  max-width: 200px;
+  margin: 12px auto;
+  display: block;
+  border-radius: 6px;
+}
+
+/* Button */
+button {
+  background: #006400;
+  color: white;
+  border: none;
+  padding: 12px 36px;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+/* Nav */
+nav {
+  font-size: 0.95rem;
+}
+
+nav a {
+  color: black;
+  text-decoration: none;
+  margin: 0 6px;
+}
+
+/* Contact */
+.contact {
+  font-size: 0.7rem;
+  margin-top: 12px;
+}
+
+/* ---------- JavaScript controlled layouts ---------- */
+
+/* Mobile */
+body.mobile .container {
+  max-width: 420px;
+}
+
+/* Tablet */
+body.tablet .container {
+  max-width: 600px;
+}
+
+body.tablet h1 {
+  font-size: 1.6rem;
+}
+
+body.tablet h2 {
+  font-size: 1.3rem;
+}
+
+body.tablet .product-image {
+  max-width: 240px;
+}
+
+/* Desktop */
+body.desktop .container {
+  max-width: 900px;
+}
+
+body.desktop h1 {
+  font-size: 2rem;
+}
+
+body.desktop h2 {
+  font-size: 1.4rem;
+}
+
+body.desktop .product-image {
+  max-width: 300px;
+}
+
+body.desktop button {
+  font-size: 1.1rem;
+  padding: 14px 48px;
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details</title>
+    <link rel="stylesheet" href="style4.css">
+    <link rel="stylesheet" href="base.css" />
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Header with Back Button -->
+        <div class="header">
+            <span class="back-arrow" onclick="goToScreen(3)">&lt;</span>
+            <h1>Order Details</h1>
+        </div>
+
+        <!-- Order Information -->
+        <p class="info">Ready By: 12:00 PM</p>
+        <p class="info">For Customer: <span id="customer-name">Nhem Phada</span></p>
+        <p class="info bold">Scan QR code below to pay</p>
+
+        <!-- QR Code Box -->
+        <div class="qr-box">
+            <img src="./images/qr.jpg" alt="QR Code for Payment">
+            <div class="price-overlay">$3.00</div> <!-- Optional: overlay price on QR if desired in CSS -->
+        </div>
+
+        <!-- Amount Display -->
+        <div class="amount-field">
+            Amount: <strong id="total-amount">$3.00</strong>
+        </div>
+
+        <!-- Confirm Payment Button -->
+        <button class="confirm-btn" onclick="confirmPayment()">
+            Confirm Payment
+        </button>
+
+        <hr>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <span onclick="goToScreen(1)">Home</span>
+            <span class="sep">|</span>
+            <span onclick="goToScreen(2)">Menu</span>
+            <span class="sep">|</span>
+            <span onclick="goToScreen(3)">Order</span>
+        </div>
+
+    </div>
+
+    <!-- Shared JavaScript Functions -->
+    <script>
+        function goToScreen(screenNumber) {
+            switch (screenNumber) {
+                case 1: window.location.href = "Screen1.html"; break;
+                case 2: window.location.href = "Screen2.html"; break;
+                case 3: window.location.href = "Screen3.html"; break;
+                case 4: window.location.href = "Screen4.html"; break;
+                case 5: window.location.href = "Screen5.html"; break;
+                case 6: window.location.href = "Screen6.html"; break;
+                default: console.error("Invalid screen number");
+            }
+        }
+
+        function setResponsiveLevel() {
+            const width = window.innerWidth;
+            const body = document.body;
+            body.className = "";
+
+            if (width <= 480) body.classList.add("r1");
+            else if (width <= 767) body.classList.add("r2");
+            else if (width <= 1023) body.classList.add("r3");
+            else if (width <= 1279) body.classList.add("r4");
+            else if (width <= 1439) body.classList.add("r5");
+            else body.classList.add("r6");
+        }
+
+        window.addEventListener("load", setResponsiveLevel);
+        window.addEventListener("resize", setResponsiveLevel);
+    </script>
+
+    <!-- Payment Confirmation Logic -->
+    <script>
+        function confirmPayment() {
+            // In a real app: verify payment via backend or QR scan result
+            alert("Payment Confirmed! 🎉\nThank you, your order is now being prepared.\nWe'll notify you when it's ready for pickup.");
+
+            // Optional: Navigate to Thank You / Home screen
+            // Change 1 to 5 if you have a dedicated Thank You screen
+            goToScreen(1); // Goes back to Home
+        }
+
+        // Optional: Load customer name and total from localStorage (future enhancement)
+        window.addEventListener("load", () => {
+            const savedName = localStorage.getItem("customerName");
+            const savedTotal = localStorage.getItem("orderTotal");
+
+            if (savedName) {
+                document.getElementById("customer-name").textContent = savedName;
+            }
+            if (savedTotal) {
+                document.getElementById("total-amount").textContent = "$" + parseFloat(savedTotal).toFixed(2);
+                // Also update other amount displays if needed
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screen 1 - Home</title>
+  <link rel="stylesheet" href="style1.css">
+  <link rel="stylesheet" href="base.css" />
+</head>
+
+<body>
+  <div class="container">
+    <img src="./images/logo.png" alt="Coffee Cup Logo" class="logo">
+
+    <h1>MORNING BEAN</h1>
+    <h1>CAFÉ</h1>
+
+    <h2>Your Daily Ritual,</h2>
+    <h2>Mastered</h2>
+
+    <img src="images/Capuccino.jpg.jpg" alt="Seasonal Latte" class="product-image">
+
+    <!-- JavaScript-controlled navigation -->
+    <button onclick="goToScreen(2)">Order Now</button>
+
+    <nav>
+      <a href="#" onclick="goToScreen(1)">Home</a> |
+      <a href="#" onclick="goToScreen(2)">Learn more</a>
+    </nav>
+
+    <p class="contact">Contact me: wewse2134@gmail.com</p>
+  </div>
+
+  <!-- JavaScript files (shared for all screens) -->
+  <script src="main.js"></script>
+  <script src="responsive1.js"></script>
+</body>
+</html>

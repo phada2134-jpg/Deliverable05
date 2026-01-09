@@ -1,0 +1,249 @@
+/* style2.css - Ultimate Responsive Café Menu (Fits Every Device) */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+  min-height: 100vh;
+  padding-bottom: 110px; /* Extra space for fixed button on mobile */
+}
+
+.container {
+  width: 94%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  font-size: clamp(2.2rem, 7vw, 3.2rem);
+  color: #1e7b3a;
+  margin: 30px 0;
+  font-weight: 700;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 14px 28px;
+  border: 2px solid #bbb;
+  background: white;
+  color: #444;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 32px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+  background: #1e7b3a;
+  color: white;
+  border-color: #1e7b3a;
+}
+
+/* Menu Grid - Starts as 1 column */
+.menu-items {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+/* Item Card */
+.item {
+  background: #1e7b3a;
+  color: white;
+  border-radius: 28px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s ease;
+}
+
+.item:hover {
+  transform: translateY(-8px);
+}
+
+/* Circular Image */
+.item img {
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid white;
+  flex-shrink: 0;
+}
+
+/* Details */
+.details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.name {
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.price {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* Quantity Controls */
+.quantity-controls {
+  display: none; /* Hidden until visible class added */
+  align-items: center;
+  gap: 16px;
+}
+
+.quantity-controls.visible {
+  display: flex;
+}
+
+.quantity-controls button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: white;
+  color: #1e7b3a;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.qty {
+  min-width: 35px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.3rem;
+}
+
+/* Add Button */
+.add-btn {
+  padding: 12px 26px;
+  background: white;
+  color: #1e7b3a;
+  border: none;
+  border-radius: 32px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1.05rem;
+  align-self: flex-start;
+}
+
+.add-btn.added {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+/* Fixed View Order Button */
+.view-order {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e7b3a;
+  color: white;
+  padding: 18px 45px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(30, 123, 58, 0.4);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#cart-count {
+  background: #ff3b30;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+/* Responsive Breakpoints */
+
+/* Tablet (768px+) - 2 columns, centered cards */
+@media (min-width: 768px) {
+  .menu-items {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .item {
+    flex-direction: column;
+    text-align: center;
+    padding: 35px 25px;
+  }
+
+  .item img {
+    width: 140px;
+    height: 140px;
+  }
+
+  .details {
+    align-items: center;
+  }
+
+  .quantity-controls {
+    justify-content: center;
+  }
+
+  .add-btn {
+    align-self: center;
+  }
+}
+
+/* Laptop (1024px+) - 3 columns */
+@media (min-width: 1024px) {
+  .menu-items {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .item img {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* Large Desktop (1440px+) - 4 columns */
+@media (min-width: 1440px) {
+  .menu-items {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .item img {
+    width: 170px;
+    height: 170px;
+  }
+}
